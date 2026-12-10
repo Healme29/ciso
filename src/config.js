@@ -1,8 +1,8 @@
 // Edit this file when the contact person changes. Replace public/images/wechat-qr.png too.
 export const CONTACT = {
-  name: 'CISO contact person',
-  phone: '+86 000 0000 0000', // TODO real number
-  wechatId: '',               // optional, e.g. 'ciso_help'
+  name: 'Nama officer',
+  phone: '+86 000 0000 0000',   // placeholder, akan diganti
+  wechatId: '',
   qr: '/images/wechat-qr.png',
 }
 export const EMERGENCY = [

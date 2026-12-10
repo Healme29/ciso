@@ -37,7 +37,8 @@ function LocationPicker({ value, onChange }) {
 function ContactFallback() {
   return (<div className="fallback">
     <img src={CONTACT.qr} alt="WeChat QR code of the CISO contact person" />
-    <div><p>Call or message the CISO contact person directly:</p>
+    <div><p>Call or message {CONTACT.name} directly:</p>
+      <p>{CONTACT.name}</p>
       <a className="phone" href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a></div>
   </div>)
 }

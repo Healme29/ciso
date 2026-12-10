@@ -9,8 +9,8 @@ const DIVISIONS = [
   ['Administrative Support', 'Keeps accurate case records, documentation and logistics so every request gets followed up.'],
 ]
 const STORIES = [
-  ['19 March 2026', 'Traffic accident support', 'Two students on an e-bike were hit by a turning car. Volunteers called the police, helped with medical needs and accompanied them to the police station until the case was resolved.'],
-  ['11–12 October 2026', 'Overnight hospital support', 'A student with a deep head wound was taken to hospital and accompanied through examination and stitches, then helped at home with food and medication. Support lasted until 4:30 am.'],
+  ['19 March 2026', 'Traffic accident support', 'Two students riding an e-bike were involved in a collision. Volunteers called the police, assisted with medical needs, and accompanied the students to the police station until the case was resolved.'],
+  ['11–12 October 2026', 'Overnight hospital support', 'A student with a deep head wound was taken to hospital and accompanied through examination and stitches, then helped at home with food and medication.'],
 ]
 const PLAN = [
   ['Red Cross training', 'Inviting the Red Cross to train volunteers in first aid and emergency response.'],
@@ -56,7 +56,7 @@ export default function App() {
       <section id="work" className="sec dark">
         <div className="wrap">
           <h2>Our work in action</h2>
-          <div className="stats"><div><b>15</b>cases recorded</div><div><b>14</b>solved</div><div><b>4:30 am</b>longest night on duty</div></div>
+          <div className="stats"><div><b>15</b>cases recorded</div><div><b>14</b>solved</div><div><b>2 nights</b>overnight support</div></div>
           <div className="stories">{STORIES.map(([d, t, x]) => <article key={t}><time>{d}</time><h3>{t}</h3><p>{x}</p></article>)}</div>
           <p className="beyond">Beyond emergencies, we guide students through insurance claims, share safety notices and help with freshman reception and orientation.</p>
         </div>
@@ -73,7 +73,7 @@ export default function App() {
         <div className="wrap contact">
           <div>
             <h2>Need help or have a question?</h2>
-            <p>Contact the CISO contact person by phone or scan the WeChat code. In an emergency, press <strong>Ask for help</strong>.</p>
+            <p>Contact {CONTACT.name} by phone or scan the WeChat code. In an emergency, press <strong>Ask for help</strong>.</p>
             <a className="phone" href={`tel:${CONTACT.phone.replace(/\s/g, '')}`}>{CONTACT.phone}</a>
             {CONTACT.wechatId && <p>WeChat ID: {CONTACT.wechatId}</p>}
           </div>
