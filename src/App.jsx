@@ -90,6 +90,7 @@ function EmergencyCard({ num, label, desc, kind }) {
 
 export default function App() {
   const [help, setHelp] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const [selected, setSelected] = useState(null)
   const { active, progress } = useScrollState()
   useReveal()
@@ -106,13 +107,25 @@ export default function App() {
               <small>Care for International Students Off-Campus</small>
             </span>
           </a>
-          <nav className="navlinks" aria-label="Page sections">
+          <button
+            className="menu-toggle"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+          <nav
+            className={`navlinks ${menuOpen ? 'open' : ''}`}
+            aria-label="Page sections"
+          >
             {NAV.map(([id, label]) => (
               <a
                 key={id}
                 href={`#${id}`}
                 className={active === id ? 'active' : ''}
                 aria-current={active === id ? 'location' : undefined}
+                onClick={() => setMenuOpen(false)}
               >
                 {label}
               </a>

@@ -108,6 +108,12 @@ button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 .brandlock small{
   display:block;font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)
 }
+.menu-toggle{
+  display:none;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--paper);color:var(--ink);font-size:20px;padding:8px 12px;
+  cursor:pointer;line-height:1
+}
+.menu-toggle:active{transform:scale(0.95)}
 .navlinks{
   display:flex;gap:6px;flex:1;justify-content:center;overflow:auto;scrollbar-width:none
 }
@@ -116,6 +122,15 @@ button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
   border-radius:var(--radius-sm);opacity:0.7;color:var(--ink-2)
 }
 .navlinks a.active,.navlinks a:hover{background:var(--paper);opacity:1;color:var(--ink);border:1px solid var(--border)}
+.navlinks.open{
+  position:absolute;top:100%;left:0;right:0;background:var(--ground);
+  flex-direction:column;padding:16px;border-top:1px solid var(--border-weak);
+  gap:8px;justify-content:flex-start
+}
+.navlinks.open a{
+  width:100%;text-align:left;opacity:1;padding:12px 16px;border-radius:var(--radius-md);
+  border:1px solid var(--border);background:var(--paper)
+}
 .reading-progress{
   position:absolute;left:0;bottom:-1px;height:3px;background:var(--accent);width:0%;transition:width 0.2s ease
 }
@@ -363,6 +378,9 @@ h2{font-size:clamp(26px,4vw,42px);font-weight:800;line-height:1.1;color:var(--in
 .case-image{
   position:relative;height:200px;overflow:hidden
 }
+.hero-photo{
+  height:300px;width:100%;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-weak)
+}
 .case-image img{
   width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease-out)
 }
@@ -493,34 +511,54 @@ form .btn-help{width:100%;margin-top:24px}
   .navlinks a{padding:7px 10px}
   .metrics.four{grid-template-columns:1fr 1fr}
   .hero{padding:48px 0 40px}
-  .hero-grid{justify-content:center;text-align:center}
+  .hero-grid{flex-direction:column;gap:24px;align-items:flex-start;text-align:left}
   .hero-copy{max-width:none}
 }
 @media(max-width:760px){
   .container{width:calc(100% - 24px)}
-  .nav{display:block;padding:10px 0 0;min-height:0}
+  .nav{display:flex;padding:10px 0 0;min-height:0;flex-wrap:wrap;gap:12px}
   .nav .btn{display:none}
-  .navlinks{padding:8px 0 10px;gap:2px}
+  .menu-toggle{display:inline-flex}
+  .navlinks{display:none;padding:8px 0 10px;gap:2px}
+  .navlinks.open{display:flex}
   .navlinks a{font-size:12px;padding:6px 9px}
   .brandlock img{width:36px;height:36px}
   .hero{padding:40px 0 32px;min-height:auto}
+  .hero-grid{flex-direction:column;gap:24px;align-items:flex-start;text-align:left}
   .hero-logo img{height:44px}
+  .hero-photo{height:240px}
   h1{font-size:clamp(30px,9vw,44px)}
   .section{padding:56px 0}
   .metrics.four{grid-template-columns:1fr}
   .emergency-row{grid-template-columns:1fr}
+  .emergency-card{padding:20px 16px}
+  .emergency-card .num{font-size:36px}
+  .case-image{height:180px}
+  .stat-scene{height:200px}
+  .spheres{gap:6px}
+  .sphere{width:12px;height:12px}
   .row{grid-template-columns:1fr}
   .sos{grid-template-columns:repeat(2,1fr)}
   .case-grid{grid-template-columns:1fr}
   .network-grid{grid-template-columns:1fr}
   .phrase-grid{grid-template-columns:1fr}
-  .footer-line{flex-direction:column;align-items:flex-start}
+  .footer-line{flex-direction:column;align-items:flex-start;gap:20px}
   .footer-line .qr-bar{margin-left:0;width:100%;justify-content:center}
+  .qr-bar{padding:16px 20px}
+  .qr-bar img{width:80px;height:80px}
+  .qr-bar strong{font-size:13px}
+  .qr-bar span{font-size:11px}
+  .contact{flex-direction:column;align-items:flex-start;gap:24px}
+  .contact>div{max-width:none}
+  .qr{width:160px;height:160px}
+  .phone{font-size:22px}
 }
 @media(max-width:480px){
   .emergency-card{padding:18px 14px}
-  .emergency-card .num{font-size:34px}
+  .emergency-card .num{font-size:32px}
   .case-card{padding-bottom:14px}
+  .hero{padding:32px 0 24px}
+  .section{padding:48px 0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
