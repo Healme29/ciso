@@ -20,7 +20,7 @@ function LocationPicker({ value, onChange }) {
   useEffect(() => {
     let map
     loadAMap().then(AMap => {
-      map = new AMap.Map(box.current, { zoom: 16, center: [118.93, 32.11] }) // NJUPT Xianlin
+      map = new AMap.Map(box.current, { zoom: 16, center: [118.93, 32.11] })
       const marker = new AMap.Marker({ position: map.getCenter(), draggable: true, map })
       const set = p => { marker.setPosition(p); map.setCenter(p); onChange({ lat: p.lat, lng: p.lng }) }
       marker.on('dragend', e => { onChange({ lat: e.lnglat.lat, lng: e.lnglat.lng }); setMsg('Pin moved. Drag again if needed.') })
