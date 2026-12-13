@@ -19,6 +19,19 @@ const NAV = [
   ['contact', 'Contact'],
 ]
 
+function scrollToId(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.querySelectorAll('.reveal').forEach((n) => n.classList.add('visible'))
+  el.classList.add('visible')
+  const header = document.querySelector('.top')
+  const offset = (header ? header.offsetHeight : 72) - 1
+  const top = el.getBoundingClientRect().top + window.scrollY - offset
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' })
+  history.replaceState(null, '', `#${id}`)
+}
+
 function useReveal() {
   useEffect(() => {
     const els = [...document.querySelectorAll('.reveal')]
@@ -95,12 +108,42 @@ export default function App() {
   const { active, progress } = useScrollState()
   useReveal()
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    const onResize = () => {
+      if (innerWidth > 760) setMenuOpen(false)
+    }
+    addEventListener('keydown', onKey)
+    addEventListener('resize', onResize)
+    return () => {
+      removeEventListener('keydown', onKey)
+      removeEventListener('resize', onResize)
+    }
+  }, [])
+
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '')
+    if (!id) return
+    const t = setTimeout(() => scrollToId(id), 80)
+    return () => clearTimeout(t)
+  }, [])
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <header className="top">
         <div className="container nav">
-          <a className="brandlock" href="#top">
+          <a
+            className="brandlock"
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault()
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+              history.replaceState(null, '', '#top')
+            }}
+          >
             <img src="/images/ciso-logo.png" alt="CISO logo" />
             <span>
               <b>CISO</b>
@@ -125,7 +168,11 @@ export default function App() {
                 href={`#${id}`}
                 className={active === id ? 'active' : ''}
                 aria-current={active === id ? 'location' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault()
+                  setMenuOpen(false)
+                  scrollToId(id)
+                }}
               >
                 {label}
               </a>
@@ -143,9 +190,6 @@ export default function App() {
         <section id="top" className="hero reveal">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="hero-logo">
-                <img src="/images/ciso-logo.png" alt="CISO" />
-              </div>
               <div className="eyebrow">
                 <span>01</span>Care for International Students Off-Campus
               </div>
@@ -159,15 +203,38 @@ export default function App() {
                 <button className="btn-help big" onClick={() => setHelp(true)}>
                   Ask for help now
                 </button>
-                <a className="btn" href="#guide">
+                <a
+                  className="btn"
+                  href="#guide"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollToId('guide')
+                  }}
+                >
                   Emergency Guide ↓
                 </a>
               </div>
             </div>
+            <figure className="hero-figure">
+              <img
+                src="/images/campus.jpg"
+                alt="International students on campus"
+                loading="eager"
+              />
+              <figcaption>Off-campus support, on call.</figcaption>
+            </figure>
           </div>
           <div className="hero-bottom container">
             <span>No student faces an emergency alone.</span>
-            <a href="#guide">Scroll to guide ↓</a>
+            <a
+              href="#guide"
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToId('guide')
+              }}
+            >
+              Scroll to guide ↓
+            </a>
           </div>
         </section>
 
@@ -331,7 +398,7 @@ export default function App() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="section tint reveal">
+        <section id="contact" className="section dark contact-band reveal">
           <div className="container contact">
             <div>
               <Head eyebrow={['06', 'Contact CISO']} title="Need help or have a question?" />

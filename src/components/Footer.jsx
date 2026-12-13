@@ -11,8 +11,7 @@ export default function Footer() {
           <b>CISO</b>
           <small>Care for International Students Off-Campus</small>
           <p>
-            A student-led response network at NJUPT, under the College of Overseas Education.
-            We protect and support international students who live off campus.
+            A student-led response network for international students living off campus.
           </p>
         </div>
         <div className="footer-col">
@@ -46,7 +45,7 @@ export default function Footer() {
       </div>
 
       <div className="container footer-bottom">
-        <span>CISO · College of Overseas Education, NJUPT.</span>
+        <span>CISO · Care for International Students Off-Campus.</span>
         <span>All rights reserved.</span>
       </div>
     </footer>

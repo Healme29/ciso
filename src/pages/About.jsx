@@ -10,9 +10,8 @@ export default function About() {
             <div className="gold-line" />
             <h1>The team you can trust.</h1>
             <p className="muted" style={{ fontSize: '17px', lineHeight: 1.7, maxWidth: '56ch', marginBottom: 28 }}>
-              CISO (Care for International Students Off-Campus) is a student-led response network at
-              NJUPT, under the College of Overseas Education. We protect and support international
-              students who live off campus.
+              CISO (Care for International Students Off-Campus) is a student-led response network
+              that protects and supports international students who live off campus.
             </p>
             <Link to="/get-help" className="btn-help">
               Get Help
