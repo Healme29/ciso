@@ -152,7 +152,12 @@ button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 .btn-help:disabled{opacity:0.5;cursor:not-allowed}
 .btn-help.float{
   position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0));
-  z-index:50;box-shadow:0 12px 28px rgba(26,26,26,0.2)
+  z-index:50;box-shadow:0 12px 28px rgba(26,26,26,0.2);
+  animation:floatIn 220ms var(--ease-out) both
+}
+@keyframes floatIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
 }
 .help-nav{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
 
@@ -569,30 +574,60 @@ form .btn-help{width:100%;margin-top:24px}
     box-shadow:0 18px 32px rgba(26,26,26,0.10)
   }
   .navlinks.open a{
-    width:100%;text-align:left;padding:12px 14px;font-size:14px;
+    width:100%;text-align:center;padding:12px 14px;font-size:14px;
     background:var(--paper);border:1px solid var(--border)
   }
-  .hero{padding:32px 0 0}
-  .hero-grid{gap:28px}
+  /* Hero fills the screen and is centred on both axes (PPIT reference) */
+  .hero{
+    min-height:calc(100vh - var(--header-h));
+    min-height:calc(100svh - var(--header-h));
+    padding:32px 0 16px
+  }
+  .hero-grid{gap:22px;text-align:center;justify-items:stretch}
+  .hero-copy{text-align:center}
+  .hero .eyebrow{justify-content:center;text-align:center;font-size:10px;letter-spacing:0.14em}
+  .intro{margin-left:auto;margin-right:auto}
+  .hero-actions{flex-direction:column;align-items:stretch;justify-content:center;width:100%}
+  .hero-actions .btn,.hero-actions .btn-help{width:100%;justify-content:center;text-align:center}
   h1{font-size:clamp(38px,13vw,52px)}
   .hero-logo img{height:44px}
-  .hero-figure{padding:8px;width:100%;max-width:none}
-  .hero-figure img{height:220px}
-  .hero-bottom{margin-top:32px}
+  .hero-figure{padding:8px;width:100%;max-width:none;margin:0 auto}
+  .hero-figure img{height:190px}
+  .hero-bottom{
+    margin-top:24px;padding-top:12px;padding-bottom:8px;
+    flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:6px
+  }
   .section{padding:52px 0}
+  .section-head{
+    max-width:none;text-align:center;margin-left:auto;margin-right:auto
+  }
+  .section-head p{margin-left:auto;margin-right:auto}
+  .eyebrow{justify-content:center}
   .metrics.four{grid-template-columns:1fr 1fr;gap:10px}
   .stat{padding:18px 12px}
   .stat strong{font-size:34px}
   .stat b{font-size:11px}
-  .contact-grid{margin-top:28px}
+  .contact-grid{margin-top:28px;text-align:center}
   .emergency-row{grid-template-columns:1fr 1fr;gap:10px}
-  .emergency-card{padding:18px 14px}
+  .emergency-card{padding:18px 14px;align-items:center;text-align:center}
   .emergency-card .num{font-size:34px}
   .emergency-card .label{font-size:12px}
   .emergency-card .desc{font-size:10px}
-  .triage{margin:40px 0}
+  .triage{margin:40px 0;text-align:center}
   .incident-options{flex-direction:column;gap:10px}
-  .inc-btn{width:100%;text-align:left;padding:14px 16px}
+  .inc-btn{width:100%;text-align:center;padding:14px 16px}
+  .phrases{text-align:center}
+  .phrase-card,.phrase-item{text-align:center}
+  .network-card{align-items:center;text-align:center}
+  .network-icon{margin:0 auto}
+  .network-flow{flex-direction:column;align-items:center;gap:8px;text-align:center}
+  .flow-line{width:100%}
+  .case-card{text-align:center}
+  .case-content{align-items:center}
+  .case-steps{text-align:left;width:100%}
+  .case-status{align-self:center}
+  .guidance-header{text-align:center}
   .case-image{height:190px}
   .row{grid-template-columns:1fr}
   .sos{grid-template-columns:repeat(2,1fr)}
@@ -600,15 +635,16 @@ form .btn-help{width:100%;margin-top:24px}
   .network-grid{grid-template-columns:1fr}
   .phrase-grid{grid-template-columns:1fr}
   .footer{padding-bottom:104px}
-  .footer-line{grid-template-columns:1fr;align-items:start;gap:24px}
-  .footer-line .qr-bar{margin-left:0;width:100%;justify-content:flex-start}
+  .footer-line{grid-template-columns:1fr;justify-items:center;align-items:center;gap:24px;text-align:center}
+  .footer-main{align-items:center;text-align:center}
+  .footer-line .qr-bar{margin-left:0;width:100%;justify-content:center;text-align:center}
   .qr-bar{padding:16px;gap:12px}
   .qr-bar img{width:84px;height:84px;flex-shrink:0}
   .qr-bar strong{font-size:13px}
   .qr-bar span{font-size:11px}
-  .contact{flex-direction:column;align-items:flex-start;gap:28px}
-  .contact>div{max-width:none}
-  .qr{width:150px;height:150px}
+  .contact{flex-direction:column;align-items:center;gap:28px;text-align:center}
+  .contact>div{max-width:none;text-align:center;margin:0 auto}
+  .qr{width:150px;height:150px;margin:0 auto}
   .phone{font-size:22px}
   .overlay{padding:0;align-items:flex-end}
   .modal{

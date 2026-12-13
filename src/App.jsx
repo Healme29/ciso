@@ -59,6 +59,7 @@ function useReveal() {
 function useScrollState() {
   const [active, setActive] = useState('guide')
   const [progress, setProgress] = useState(0)
+  const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
     const update = () => {
       const y = scrollY + Math.min(innerHeight * 0.34, 260)
@@ -68,13 +69,14 @@ function useScrollState() {
         if (el && el.offsetTop <= y) id = k
       }
       setActive(id)
+      setScrolled(scrollY > 220)
       setProgress((100 * scrollY) / Math.max(1, document.documentElement.scrollHeight - innerHeight))
     }
     update()
     addEventListener('scroll', update, { passive: true })
     return () => removeEventListener('scroll', update)
   }, [])
-  return { active, progress }
+  return { active, progress, scrolled }
 }
 
 function Head({ eyebrow, title, children }) {
@@ -105,7 +107,7 @@ export default function App() {
   const [help, setHelp] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [selected, setSelected] = useState(null)
-  const { active, progress } = useScrollState()
+  const { active, progress, scrolled } = useScrollState()
   useReveal()
 
   useEffect(() => {
@@ -191,7 +193,7 @@ export default function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <div className="eyebrow">
-                <span>01</span>Care for International Students Off-Campus
+                <span>01</span>Care for International Students&nbsp;Off-Campus
               </div>
               <h1>CISO</h1>
               <p className="intro">
@@ -433,9 +435,11 @@ export default function App() {
         </div>
       </footer>
 
-      <button className="btn-help float" onClick={() => setHelp(true)}>
-        Ask for help
-      </button>
+      {scrolled && (
+        <button className="btn-help float" onClick={() => setHelp(true)}>
+          Ask for help
+        </button>
+      )}
       {help && <HelpModal onClose={() => setHelp(false)} />}
     </>
   )
